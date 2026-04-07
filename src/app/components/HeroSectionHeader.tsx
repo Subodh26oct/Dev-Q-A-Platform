@@ -1,43 +1,16 @@
 "use client";
 
 import IconCloud from "@/components/magicui/icon-cloud";
-import Particles from "@/components/magicui/particles";
-import ShimmerButton from "@/components/magicui/shimmer-button";
 import { useAuthStore } from "@/store/Auth";
 import Link from "next/link";
 import React from "react";
+import { IconArrowRight, IconCode } from "@tabler/icons-react";
 
 const slugs = [
-    "typescript",
-    "javascript",
-    "dart",
-    "java",
-    "react",
-    "flutter",
-    "android",
-    "html5",
-    "css3",
-    "nodedotjs",
-    "express",
-    "nextdotjs",
-    "prisma",
-    "amazonaws",
-    "postgresql",
-    "firebase",
-    "nginx",
-    "vercel",
-    "testinglibrary",
-    "jest",
-    "cypress",
-    "docker",
-    "git",
-    "jira",
-    "github",
-    "gitlab",
-    "visualstudiocode",
-    "androidstudio",
-    "sonarqube",
-    "figma",
+    "typescript", "javascript", "react", "nextdotjs", "nodedotjs",
+    "express", "prisma", "postgresql", "firebase", "docker",
+    "git", "github", "vercel", "tailwindcss", "figma",
+    "amazonaws", "cypress", "jest", "visualstudiocode", "sonarqube",
 ];
 
 const HeroSectionHeader = () => {
@@ -45,55 +18,63 @@ const HeroSectionHeader = () => {
 
     return (
         <div className="container mx-auto px-4">
-            <Particles
-                className="fixed inset-0 h-full w-full"
-                quantity={500}
-                ease={100}
-                color="#ffffff"
-                refresh
-            />
-            <div className="relative z-10 grid grid-cols-1 gap-4 md:grid-cols-2">
-                <div className="flex items-center justify-center">
-                    <div className="space-y-4 text-center">
-                        <h1 className="pointer-events-none z-10 whitespace-pre-wrap bg-gradient-to-b from-[#ffd319] via-[#ff2975] to-[#8c1eff] bg-clip-text text-center text-7xl font-bold leading-none tracking-tighter text-transparent">
-                            RiverFlow
-                        </h1>
-                        <p className="text-center text-xl font-bold leading-none tracking-tighter">
-                            Ask questions, share knowledge, and collaborate with developers
-                            worldwide. Join our community and enhance your coding skills!
-                        </p>
-                        <div className="flex items-center justify-center gap-4">
-                            {session ? (
-                                <Link href="/questions/ask">
-                                    <ShimmerButton className="shadow-2xl">
-                                        <span className="whitespace-pre-wrap text-center text-sm font-medium leading-none tracking-tight text-white dark:from-white dark:to-slate-900/10 lg:text-lg">
-                                            Ask a question
-                                        </span>
-                                    </ShimmerButton>
+            <div className="relative z-10 grid grid-cols-1 gap-12 md:grid-cols-2 items-center py-16 md:py-24">
+                {/* Left: Text Content */}
+                <div className="flex flex-col gap-6">
+                    <div className="inline-flex items-center gap-2 rounded-full border border-primary/20 bg-primary/5 px-4 py-1.5 w-fit text-sm font-medium text-primary">
+                        <IconCode className="h-3.5 w-3.5" />
+                        Community Knowledge Base
+                    </div>
+
+                    <h1 className="text-5xl font-bold leading-tight tracking-tight text-foreground lg:text-6xl">
+                        Where Developers
+                        <span className="block text-primary">Find Answers</span>
+                    </h1>
+
+                    <p className="text-lg text-muted-foreground max-w-lg leading-relaxed">
+                        Ask questions, share knowledge, and collaborate with developers worldwide. 
+                        Build your reputation and enhance your skills.
+                    </p>
+
+                    <div className="flex flex-wrap items-center gap-3 pt-2">
+                        {session ? (
+                            <Link
+                                href="/questions/ask"
+                                className="inline-flex items-center gap-2 rounded-md bg-primary px-6 py-3 text-sm font-semibold text-primary-foreground hover:bg-primary/90 transition-colors shadow-sm"
+                            >
+                                Ask a Question
+                                <IconArrowRight className="h-4 w-4" />
+                            </Link>
+                        ) : (
+                            <>
+                                <Link
+                                    href="/register"
+                                    className="inline-flex items-center gap-2 rounded-md bg-primary px-6 py-3 text-sm font-semibold text-primary-foreground hover:bg-primary/90 transition-colors shadow-sm"
+                                >
+                                    Get Started Free
+                                    <IconArrowRight className="h-4 w-4" />
                                 </Link>
-                            ) : (
-                                <>
-                                    <Link href="/register">
-                                        <ShimmerButton className="shadow-2xl">
-                                            <span className="whitespace-pre-wrap text-center text-sm font-medium leading-none tracking-tight text-white dark:from-white dark:to-slate-900/10 lg:text-lg">
-                                                Sign up
-                                            </span>
-                                        </ShimmerButton>
-                                    </Link>
-                                    <Link
-                                        href="/login"
-                                        className="relative rounded-full border border-neutral-200 px-8 py-3 font-medium text-black dark:border-white/[0.2] dark:text-white"
-                                    >
-                                        <span>Login</span>
-                                        <span className="absolute inset-x-0 -bottom-px mx-auto h-px w-1/2 bg-gradient-to-r from-transparent via-blue-500 to-transparent" />
-                                    </Link>
-                                </>
-                            )}
-                        </div>
+                                <Link
+                                    href="/login"
+                                    className="inline-flex items-center rounded-md border border-border bg-background px-6 py-3 text-sm font-semibold text-foreground hover:bg-muted transition-colors"
+                                >
+                                    Log in
+                                </Link>
+                            </>
+                        )}
+                    </div>
+
+                    {/* Stats row */}
+                    <div className="flex flex-wrap gap-6 pt-4 border-t border-border text-sm text-muted-foreground">
+                        <div><span className="font-semibold text-foreground">10k+</span> Questions</div>
+                        <div><span className="font-semibold text-foreground">5k+</span> Developers</div>
+                        <div><span className="font-semibold text-foreground">98%</span> Answered</div>
                     </div>
                 </div>
+
+                {/* Right: Icon Cloud */}
                 <div className="flex items-center justify-center">
-                    <div className="relative max-w-[32rem] overflow-hidden">
+                    <div className="relative max-w-[28rem] w-full overflow-hidden">
                         <IconCloud iconSlugs={slugs} />
                     </div>
                 </div>
@@ -103,3 +84,4 @@ const HeroSectionHeader = () => {
 };
 
 export default HeroSectionHeader;
+

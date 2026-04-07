@@ -55,8 +55,6 @@ export async function DELETE(request: NextRequest){
       {status: 200}
   )
 
-
-
   } catch (error: any) {
     return NextResponse.json(
       {

@@ -58,7 +58,7 @@ export const FloatingNav = ({
                     duration: 0.2,
                 }}
                 className={cn(
-                    "fixed inset-x-0 top-10 z-50 mx-auto flex max-w-fit items-center justify-center space-x-4 rounded-full border border-transparent bg-white py-2 pl-8 pr-2 shadow-[0px_2px_3px_-1px_rgba(0,0,0,0.1),0px_1px_0px_0px_rgba(25,28,33,0.02),0px_0px_0px_1px_rgba(25,28,33,0.08)] dark:border-white/[0.2] dark:bg-black",
+                    "fixed inset-x-0 top-6 z-50 mx-auto flex max-w-fit items-center justify-center gap-2 rounded-full border border-amber-500/30 bg-white/92 py-2 pl-5 pr-2 text-slate-900 shadow-[0_18px_50px_rgba(15,23,42,0.16)] ring-1 ring-black/5 backdrop-blur-xl dark:bg-[#0b0b0d]/88 dark:text-amber-50 dark:shadow-[0_22px_55px_rgba(0,0,0,0.5)] dark:ring-white/10",
                     className
                 )}
             >
@@ -67,7 +67,7 @@ export const FloatingNav = ({
                         key={`link=${idx}`}
                         href={navItem.link}
                         className={cn(
-                            "relative flex items-center space-x-1 text-neutral-600 hover:text-neutral-500 dark:text-neutral-50 dark:hover:text-neutral-300"
+                            "relative flex items-center space-x-1 rounded-full px-3 py-2 text-slate-800 transition hover:bg-amber-500/12 hover:text-amber-700 dark:text-amber-50/90 dark:hover:bg-amber-500/10 dark:hover:text-amber-200"
                         )}
                     >
                         <span className="block sm:hidden">{navItem.icon}</span>
@@ -77,26 +77,26 @@ export const FloatingNav = ({
                 {session ? (
                     <button
                         onClick={logout}
-                        className="relative rounded-full border border-neutral-200 px-4 py-2 text-sm font-medium text-black dark:border-white/[0.2] dark:text-white"
+                        className="relative rounded-full border border-amber-500/30 bg-white/65 px-4 py-2 text-sm font-medium text-slate-900 transition hover:border-amber-500/50 hover:bg-amber-500/10 dark:bg-transparent dark:text-amber-50"
                     >
                         <span>Logout</span>
-                        <span className="absolute inset-x-0 -bottom-px mx-auto h-px w-1/2 bg-gradient-to-r from-transparent via-blue-500 to-transparent" />
+                        <span className="absolute inset-x-0 -bottom-px mx-auto h-px w-1/2 bg-gradient-to-r from-transparent via-amber-500 to-transparent" />
                     </button>
                 ) : (
                     <>
                         <Link
                             href="/login"
-                            className="relative rounded-full border border-neutral-200 px-4 py-2 text-sm font-medium text-black dark:border-white/[0.2] dark:text-white"
+                            className="relative rounded-full border border-amber-500/30 bg-white/65 px-4 py-2 text-sm font-medium text-slate-900 transition hover:border-amber-500/50 hover:bg-amber-500/10 dark:bg-transparent dark:text-amber-50"
                         >
                             <span>Login</span>
-                            <span className="absolute inset-x-0 -bottom-px mx-auto h-px w-1/2 bg-gradient-to-r from-transparent via-blue-500 to-transparent" />
+                            <span className="absolute inset-x-0 -bottom-px mx-auto h-px w-1/2 bg-gradient-to-r from-transparent via-amber-500 to-transparent" />
                         </Link>
                         <Link
                             href="/register"
-                            className="relative rounded-full border border-neutral-200 px-4 py-2 text-sm font-medium text-black dark:border-white/[0.2] dark:text-white"
+                            className="relative rounded-full border border-amber-500/30 bg-white/65 px-4 py-2 text-sm font-medium text-slate-900 transition hover:border-amber-500/50 hover:bg-amber-500/10 dark:bg-transparent dark:text-amber-50"
                         >
                             <span>Signup</span>
-                            <span className="absolute inset-x-0 -bottom-px mx-auto h-px w-1/2 bg-gradient-to-r from-transparent via-blue-500 to-transparent" />
+                            <span className="absolute inset-x-0 -bottom-px mx-auto h-px w-1/2 bg-gradient-to-r from-transparent via-amber-500 to-transparent" />
                         </Link>
                     </>
                 )}

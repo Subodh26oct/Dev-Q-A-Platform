@@ -1,5 +1,7 @@
 {
-  "$schema": "https://ui.shadcn.com/schema.json",
+
+  "$schema": "https://ui.shadcn.com/docs/components/schema.json",
+
   "style": "base-luma",
   "rsc": true,
   "tsx": true,

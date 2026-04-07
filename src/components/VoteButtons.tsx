@@ -22,7 +22,7 @@ const VoteButtons = ({
     downvotes: Models.DocumentList<Models.Document>;
     className?: string;
 }) => {
-    const [votedDocument, setVotedDocument] = React.useState<Models.Document | null>(); // undefined means not fetched yet
+    const [votedDocument, setVotedDocument] = React.useState<Models.Document | null>();
     const [voteResult, setVoteResult] = React.useState<number>(upvotes.total - downvotes.total);
 
     const { user } = useAuthStore();
@@ -43,24 +43,15 @@ const VoteButtons = ({
 
     const toggleUpvote = async () => {
         if (!user) return router.push("/login");
-
         if (votedDocument === undefined) return;
 
         try {
             const response = await fetch(`/api/vote`, {
                 method: "POST",
-                body: JSON.stringify({
-                    votedById: user.$id,
-                    voteStatus: "upvoted",
-                    type,
-                    typeId: id,
-                }),
+                body: JSON.stringify({ votedById: user.$id, voteStatus: "upvoted", type, typeId: id }),
             });
-
             const data = await response.json();
-
             if (!response.ok) throw data;
-
             setVoteResult(() => data.data.voteResult);
             setVotedDocument(() => data.data.document);
         } catch (error: any) {
@@ -70,24 +61,15 @@ const VoteButtons = ({
 
     const toggleDownvote = async () => {
         if (!user) return router.push("/login");
-
         if (votedDocument === undefined) return;
 
         try {
             const response = await fetch(`/api/vote`, {
                 method: "POST",
-                body: JSON.stringify({
-                    votedById: user.$id,
-                    voteStatus: "downvoted",
-                    type,
-                    typeId: id,
-                }),
+                body: JSON.stringify({ votedById: user.$id, voteStatus: "downvoted", type, typeId: id }),
             });
-
             const data = await response.json();
-
             if (!response.ok) throw data;
-
             setVoteResult(() => data.data.voteResult);
             setVotedDocument(() => data.data.document);
         } catch (error: any) {
@@ -95,33 +77,41 @@ const VoteButtons = ({
         }
     };
 
+    const isUpvoted = votedDocument?.voteStatus === "upvoted";
+    const isDownvoted = votedDocument?.voteStatus === "downvoted";
+
     return (
-        <div className={cn("flex shrink-0 flex-col items-center justify-start gap-y-4", className)}>
+        <div className={cn("flex shrink-0 flex-col items-center justify-start gap-y-2", className)}>
             <button
-                className={cn(
-                    "flex h-10 w-10 items-center justify-center rounded-full border p-1 duration-200 hover:bg-white/10",
-                    votedDocument && votedDocument.voteStatus === "upvoted"
-                        ? "border-orange-500 text-orange-500"
-                        : "border-white/30"
-                )}
                 onClick={toggleUpvote}
-            >
-                <IconCaretUpFilled />
-            </button>
-            <span>{voteResult}</span>
-            <button
+                title="Upvote"
                 className={cn(
-                    "flex h-10 w-10 items-center justify-center rounded-full border p-1 duration-200 hover:bg-white/10",
-                    votedDocument && votedDocument.voteStatus === "downvoted"
-                        ? "border-orange-500 text-orange-500"
-                        : "border-white/30"
+                    "flex h-9 w-9 items-center justify-center rounded-md border transition-colors",
+                    isUpvoted
+                        ? "border-primary bg-primary/10 text-primary"
+                        : "border-border bg-background text-muted-foreground hover:border-primary/50 hover:text-primary hover:bg-primary/5"
                 )}
-                onClick={toggleDownvote}
             >
-                <IconCaretDownFilled />
+                <IconCaretUpFilled className="h-4 w-4" />
+            </button>
+            <span className={cn("text-sm font-semibold tabular-nums", voteResult > 0 ? "text-primary" : voteResult < 0 ? "text-destructive" : "text-muted-foreground")}>
+                {voteResult}
+            </span>
+            <button
+                onClick={toggleDownvote}
+                title="Downvote"
+                className={cn(
+                    "flex h-9 w-9 items-center justify-center rounded-md border transition-colors",
+                    isDownvoted
+                        ? "border-destructive bg-destructive/10 text-destructive"
+                        : "border-border bg-background text-muted-foreground hover:border-destructive/50 hover:text-destructive hover:bg-destructive/5"
+                )}
+            >
+                <IconCaretDownFilled className="h-4 w-4" />
             </button>
         </div>
     );
 };
 
 export default VoteButtons;
+

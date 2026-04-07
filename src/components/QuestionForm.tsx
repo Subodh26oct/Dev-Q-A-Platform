@@ -53,6 +53,13 @@ const QuestionForm = ({ question }: { question?: Models.Document }) => {
         attachment: null as File | null,
     });
 
+    React.useEffect(() => {
+        setFormData(prev => ({
+            ...prev,
+            authorId: user?.$id,
+        }));
+    }, [user?.$id]);
+
     const [loading, setLoading] = React.useState(false);
     const [error, setError] = React.useState("");
 

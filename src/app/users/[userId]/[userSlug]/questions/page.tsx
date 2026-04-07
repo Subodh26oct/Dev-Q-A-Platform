@@ -53,15 +53,30 @@ const Page = async ({
     );
 
     return (
-        <div className="px-4">
-            <div className="mb-4">
-                <p>{questions.total} questions</p>
+        <div className="space-y-6">
+            <div className="flex flex-col gap-2">
+                <p className="text-xs font-semibold uppercase tracking-[0.35em] text-amber-500">
+                    Questions
+                </p>
+                <h2 className="text-3xl font-semibold">Published knowledge</h2>
+                <p className="text-sm text-foreground/68">
+                    {questions.total} public question{questions.total === 1 ? "" : "s"} from this
+                    workspace.
+                </p>
             </div>
-            <div className="mb-4 max-w-3xl space-y-6">
-                {questions.documents.map(ques => (
-                    <QuestionCard key={ques.$id} ques={ques} />
-                ))}
-            </div>
+
+            {questions.documents.length > 0 ? (
+                <div className="space-y-6">
+                    {questions.documents.map(ques => (
+                        <QuestionCard key={ques.$id} ques={ques} />
+                    ))}
+                </div>
+            ) : (
+                <div className="rounded-[24px] border border-amber-500/15 bg-white/70 p-6 text-sm text-foreground/68 dark:bg-black/25">
+                    No questions yet. The dashboard will populate here once the user publishes one.
+                </div>
+            )}
+
             <Pagination total={questions.total} limit={25} />
         </div>
     );

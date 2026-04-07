@@ -1,8 +1,8 @@
 "use client";
 
-import { Input } from "@/components/ui/input";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import React from "react";
+import { IconSearch } from "@tabler/icons-react";
 
 const Search = () => {
     const pathname = usePathname();
@@ -22,14 +22,21 @@ const Search = () => {
     };
 
     return (
-        <form className="flex w-full flex-row gap-4" onSubmit={handleSearch}>
-            <Input
-                type="text"
-                placeholder="Search questions"
-                value={search}
-                onChange={e => setSearch(e.target.value)}
-            />
-            <button className="shrink-0 rounded bg-orange-500 px-4 py-2 font-bold text-white hover:bg-orange-600">
+        <form className="flex w-full flex-row gap-3" onSubmit={handleSearch}>
+            <div className="relative flex-1">
+                <IconSearch className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground pointer-events-none" />
+                <input
+                    type="text"
+                    placeholder="Search questions by title, tag, or keyword..."
+                    value={search}
+                    onChange={e => setSearch(e.target.value)}
+                    className="w-full h-10 pl-9 pr-4 rounded-md border border-input bg-background text-sm text-foreground shadow-sm transition-colors focus:outline-none focus:ring-1 focus:ring-ring placeholder:text-muted-foreground"
+                />
+            </div>
+            <button
+                type="submit"
+                className="shrink-0 rounded-md bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground hover:bg-primary/90 transition-colors"
+            >
                 Search
             </button>
         </form>
@@ -37,3 +44,4 @@ const Search = () => {
 };
 
 export default Search;
+
