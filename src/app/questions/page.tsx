@@ -35,11 +35,12 @@ const normalize = (value?: string) => (value || "").trim().toLowerCase();
 export default async function QuestionsPage({
     searchParams,
 }: {
-    searchParams: { page?: string; search?: string; tag?: string };
+    searchParams: Promise<{ page?: string; search?: string; tag?: string }>;
 }) {
-    const page = Math.max(1, Number(searchParams.page || "1") || 1);
-    const search = normalize(searchParams.search);
-    const tag = normalize(searchParams.tag);
+    const resolvedSearchParams = await searchParams;
+    const page = Math.max(1, Number(resolvedSearchParams.page || "1") || 1);
+    const search = normalize(resolvedSearchParams.search);
+    const tag = normalize(resolvedSearchParams.tag);
 
     const queries = [Query.orderDesc("$createdAt"), Query.limit(QUESTIONS_FETCH_LIMIT)];
 

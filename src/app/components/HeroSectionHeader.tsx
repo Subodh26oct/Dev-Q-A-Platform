@@ -1,17 +1,9 @@
 "use client";
 
-import IconCloud from "@/components/magicui/icon-cloud";
 import { useAuthStore } from "@/store/Auth";
 import Link from "next/link";
 import React from "react";
 import { IconArrowRight, IconCode } from "@tabler/icons-react";
-
-const slugs = [
-    "typescript", "javascript", "react", "nextdotjs", "nodedotjs",
-    "express", "prisma", "postgresql", "firebase", "docker",
-    "git", "github", "vercel", "tailwindcss", "figma",
-    "amazonaws", "cypress", "jest", "visualstudiocode", "sonarqube",
-];
 
 const HeroSectionHeader = () => {
     const { session } = useAuthStore();
@@ -72,10 +64,17 @@ const HeroSectionHeader = () => {
                     </div>
                 </div>
 
-                {/* Right: Icon Cloud */}
-                <div className="flex items-center justify-center">
-                    <div className="relative max-w-[28rem] w-full overflow-hidden">
-                        <IconCloud iconSlugs={slugs} />
+                {/* Right: Graphic / Dashboard Mockup */}
+                <div className="flex items-center justify-center relative">
+                    <div className="relative w-full aspect-[4/3] rounded-2xl overflow-hidden border border-border/50 shadow-2xl skew-y-2 md:-skew-y-3 transform-gpu transition-transform duration-700 hover:skew-y-0 group">
+                        <div className="absolute inset-0 bg-primary/10 mix-blend-overlay z-10" />
+                        <img 
+                            src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=2070&auto=format&fit=crop" 
+                            alt="Exciting Tech UI Dashboard" 
+                            className="w-full h-full object-cover rounded-2xl group-hover:scale-105 transition-transform duration-700"
+                        />
+                        {/* Decorative glow */}
+                        <div className="absolute -inset-4 bg-primary/20 blur-3xl rounded-[3rem] -z-10 opacity-0 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none" />
                     </div>
                 </div>
             </div>

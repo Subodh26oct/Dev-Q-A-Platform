@@ -12,6 +12,8 @@ const FEATURED_TAGS = [
     "python", "css", "tailwindcss", "docker", "postgresql",
 ];
 
+export const dynamic = "force-dynamic";
+
 export default function HomePage() {
     return (
         <>

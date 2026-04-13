@@ -44,7 +44,7 @@ const Footer = () => {
                         &copy; {new Date().getFullYear()} Dev Q&A. All rights reserved.
                     </p>
                     <a
-                        href="https://github.com"
+                        href="https://github.com/Subodh26oct/full-stack-qna-system"
                         target="_blank"
                         rel="noopener noreferrer"
                         className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground transition-colors"

@@ -13,19 +13,20 @@ import {
     IconStarFilled,
 } from "@tabler/icons-react";
 
-const Page = async ({ params }: { params: { userId: string; userSlug: string } }) => {
+const Page = async ({ params }: { params: Promise<{ userId: string; userSlug: string }> }) => {
+    const { userId } = await params;
     const [user, questions, answers, votes] = await Promise.all([
-        users.get<UserPrefs>(params.userId),
+        users.get<UserPrefs>(userId),
         databases.listDocuments(db, questionCollection, [
-            Query.equal("authorId", params.userId),
+            Query.equal("authorId", userId),
             Query.limit(1), // for optimization
         ]),
         databases.listDocuments(db, answerCollection, [
-            Query.equal("authorId", params.userId),
+            Query.equal("authorId", userId),
             Query.limit(1), // for optimization
         ]),
         databases.listDocuments(db, voteCollection, [
-            Query.equal("votedById", params.userId),
+            Query.equal("votedById", userId),
             Query.limit(1),
         ]),
     ]);

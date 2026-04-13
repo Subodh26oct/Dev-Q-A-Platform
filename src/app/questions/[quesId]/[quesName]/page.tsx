@@ -45,12 +45,13 @@ const enrichComments = async (comments: Models.DocumentList<Models.Document>) =>
 export default async function QuestionPage({
     params,
 }: {
-    params: { quesId: string; quesName: string };
+    params: Promise<{ quesId: string; quesName: string }>;
 }) {
+    const { quesId } = await params;
     let question: Models.Document;
 
     try {
-        question = await databases.getDocument(db, questionCollection, params.quesId);
+        question = await databases.getDocument(db, questionCollection, quesId);
     } catch {
         notFound();
     }
@@ -143,7 +144,11 @@ export default async function QuestionPage({
                             questionTitle={question.title}
                             authorId={question.authorId}
                         />
-                        <DeleteQuestion questionId={question.$id} authorId={question.authorId} />
+                        <DeleteQuestion
+                            questionId={question.$id}
+                            authorId={question.authorId}
+                            attachmentId={question.attachmentId}
+                        />
                     </div>
                 </div>
 

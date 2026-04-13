@@ -4,7 +4,7 @@ import React from "react";
 import { Label } from "@/components/ui/label";
 import { Input } from "@/components/ui/input";
 import { cn } from "@/lib/utils";
-import { IconBrandGithub, IconBrandGoogle } from "@tabler/icons-react";
+import { IconBrandGithub, IconBrandGoogle, IconLoader2 } from "@tabler/icons-react";
 import { useAuthStore } from "@/store/Auth";
 import Link from "next/link";
 
@@ -28,8 +28,9 @@ const LabelInputContainer = ({
 };
 
 export default function Register() {
-    const { login, createAccount } = useAuthStore();
+    const { login, createAccount, loginWithOAuth } = useAuthStore();
     const [isLoading, setIsLoading] = React.useState(false);
+    const [oauthLoading, setOauthLoading] = React.useState<"google" | "github" | null>(null);
     const [error, setError] = React.useState("");
 
     const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
@@ -67,6 +68,11 @@ export default function Register() {
         setIsLoading(() => false);
     };
 
+    const handleOAuth = (provider: "google" | "github") => {
+        setOauthLoading(provider);
+        loginWithOAuth(provider);
+    };
+
     return (
         <div className="mx-auto w-full max-w-md rounded-none border border-solid border-white/30 bg-white p-4 shadow-input dark:bg-black md:rounded-2xl md:p-8">
             <h2 className="text-xl font-bold text-neutral-800 dark:text-neutral-200">
@@ -88,17 +94,16 @@ export default function Register() {
                 <div className="mb-4 flex flex-col space-y-2 md:flex-row md:space-x-2 md:space-y-0">
                     <LabelInputContainer>
                         <Label htmlFor="firstname">First name</Label>
-                        <Input className="text-black" id="firstname" name="firstname" placeholder="Tyler" type="text" />
+                        <Input id="firstname" name="firstname" placeholder="Tyler" type="text" />
                     </LabelInputContainer>
                     <LabelInputContainer>
                         <Label htmlFor="lastname">Last name</Label>
-                        <Input className="text-black"  id="lastname" name="lastname" placeholder="Durden" type="text" />
+                        <Input id="lastname" name="lastname" placeholder="Durden" type="text" />
                     </LabelInputContainer>
                 </div>
                 <LabelInputContainer className="mb-4">
                     <Label htmlFor="email">Email Address</Label>
                     <Input
-                    className="text-black" 
                         id="email"
                         name="email"
                         placeholder="projectmayhem@fc.com"
@@ -107,7 +112,7 @@ export default function Register() {
                 </LabelInputContainer>
                 <LabelInputContainer className="mb-4">
                     <Label htmlFor="password">Password</Label>
-                    <Input className="text-black"  id="password" name="password" placeholder="••••••••" type="password" />
+                    <Input id="password" name="password" placeholder="••••••••" type="password" />
                 </LabelInputContainer>
 
                 <button
@@ -123,22 +128,24 @@ export default function Register() {
 
                 <div className="flex flex-col space-y-4">
                     <button
-                        className="group/btn relative flex h-10 w-full items-center justify-start space-x-2 rounded-md bg-gray-50 px-4 font-medium text-black shadow-input dark:bg-zinc-900 dark:shadow-[0px_0px_1px_1px_var(--neutral-800)]"
+                        className="group/btn relative flex h-10 w-full items-center justify-start space-x-2 rounded-md bg-gray-50 px-4 font-medium text-black shadow-input dark:bg-zinc-900 dark:text-white dark:shadow-[0px_0px_1px_1px_var(--neutral-800)] disabled:opacity-50"
                         type="button"
-                        disabled={isLoading}
+                        disabled={!!oauthLoading || isLoading}
+                        onClick={() => handleOAuth("google")}
                     >
-                        <IconBrandGoogle className="h-4 w-4 text-neutral-800 dark:text-neutral-300" />
+                        {oauthLoading === "google" ? <IconLoader2 className="h-4 w-4 animate-spin text-neutral-800 dark:text-neutral-300" /> : <IconBrandGoogle className="h-4 w-4 text-neutral-800 dark:text-neutral-300" />}
                         <span className="text-sm text-neutral-700 dark:text-neutral-300">
                             Google
                         </span>
                         <BottomGradient />
                     </button>
                     <button
-                        className="group/btn relative flex h-10 w-full items-center justify-start space-x-2 rounded-md bg-gray-50 px-4 font-medium text-black shadow-input dark:bg-zinc-900 dark:shadow-[0px_0px_1px_1px_var(--neutral-800)]"
+                        className="group/btn relative flex h-10 w-full items-center justify-start space-x-2 rounded-md bg-gray-50 px-4 font-medium text-black shadow-input dark:bg-zinc-900 dark:text-white dark:shadow-[0px_0px_1px_1px_var(--neutral-800)] disabled:opacity-50"
                         type="button"
-                        disabled={isLoading}
+                        disabled={!!oauthLoading || isLoading}
+                        onClick={() => handleOAuth("github")}
                     >
-                        <IconBrandGithub className="h-4 w-4 text-neutral-800 dark:text-neutral-300" />
+                        {oauthLoading === "github" ? <IconLoader2 className="h-4 w-4 animate-spin text-neutral-800 dark:text-neutral-300" /> : <IconBrandGithub className="h-4 w-4 text-neutral-800 dark:text-neutral-300" />}
                         <span className="text-sm text-neutral-700 dark:text-neutral-300">
                             GitHub
                         </span>
