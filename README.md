@@ -175,11 +175,6 @@ npm start
 
 ---
 
-## 🎨 Design System
-
-All visual tokens (colors, radius, spacing) are defined in `src/app/globals.css` using CSS custom properties:
-
-```
 
 To rebrand the platform, you only need to change these root tokens — all components inherit them automatically.
 
