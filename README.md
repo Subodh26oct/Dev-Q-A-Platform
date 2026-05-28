@@ -179,13 +179,6 @@ npm start
 
 All visual tokens (colors, radius, spacing) are defined in `src/app/globals.css` using CSS custom properties:
 
-```css
-:root {
-  --primary:    221.2 83.2% 53.3%;   /* Indigo blue */
-  --background: 0 0% 99%;            /* Near-white */
-  --card:       0 0% 100%;           /* Pure white cards */
-  --border:     214.3 31.8% 91.4%;   /* Subtle dividers */
-}
 ```
 
 To rebrand the platform, you only need to change these root tokens — all components inherit them automatically.
